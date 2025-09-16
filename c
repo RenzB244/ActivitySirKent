@@ -16,7 +16,6 @@ function authenticate(req, res, next) {
   });
 }
 
-// Middleware: Admin only
 function authorizeAdmin(req, res, next) {
   if (req.user.role !== "admin") return res.status(403).json({ message: "Forbidden: Admins only" });
   next();
